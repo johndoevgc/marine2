@@ -1,12 +1,34 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, Radar, BarChart3, ShieldCheck, Bot, Anchor } from 'lucide-react';
+import {
+  LayoutDashboard, Radar, BarChart3, ShieldCheck, Bot, Anchor,
+  Cpu, Shield, Server, Settings
+} from 'lucide-react';
 
-const links = [
-  { to: '/', icon: <LayoutDashboard className="w-5 h-5" />, label: 'Dashboard' },
-  { to: '/live-tracking', icon: <Radar className="w-5 h-5" />, label: 'Live Tracking' },
-  { to: '/analytics', icon: <BarChart3 className="w-5 h-5" />, label: 'Analytics' },
-  { to: '/compliance', icon: <ShieldCheck className="w-5 h-5" />, label: 'Compliance' },
-  { to: '/ai-guide', icon: <Bot className="w-5 h-5" />, label: 'AI Guide' },
+const NAV_GROUPS = [
+  {
+    label: 'Monitoring',
+    links: [
+      { to: '/', icon: <LayoutDashboard className="w-5 h-5" />, label: 'Dashboard', end: true },
+      { to: '/live-tracking', icon: <Radar className="w-5 h-5" />, label: 'Live Tracking' },
+      { to: '/edge-plane', icon: <Cpu className="w-5 h-5" />, label: 'Edge Plane' },
+    ],
+  },
+  {
+    label: 'Security',
+    links: [
+      { to: '/analytics', icon: <BarChart3 className="w-5 h-5" />, label: 'Analytics' },
+      { to: '/soc-console', icon: <Shield className="w-5 h-5" />, label: 'SOC Console' },
+      { to: '/compliance', icon: <ShieldCheck className="w-5 h-5" />, label: 'Compliance' },
+    ],
+  },
+  {
+    label: 'Management',
+    links: [
+      { to: '/asset-inventory', icon: <Server className="w-5 h-5" />, label: 'Asset Inventory' },
+      { to: '/admin', icon: <Settings className="w-5 h-5" />, label: 'Admin' },
+      { to: '/ai-guide', icon: <Bot className="w-5 h-5" />, label: 'AI Guide' },
+    ],
+  },
 ];
 
 export default function Layout() {
@@ -28,24 +50,30 @@ export default function Layout() {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-4 space-y-1">
-          <p className="text-slate-500 text-xs font-semibold uppercase tracking-widest px-3 mb-3">Navigation</p>
-          {links.map(({ to, icon, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                }`
-              }
-            >
-              {icon}
-              {label}
-            </NavLink>
+        <nav className="flex-1 px-3 py-4 space-y-4 overflow-y-auto">
+          {NAV_GROUPS.map(group => (
+            <div key={group.label}>
+              <p className="text-slate-500 text-xs font-semibold uppercase tracking-widest px-3 mb-2">{group.label}</p>
+              <div className="space-y-1">
+                {group.links.map(({ to, icon, label, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+                          : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                      }`
+                    }
+                  >
+                    {icon}
+                    {label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
           ))}
         </nav>
 
